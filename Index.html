@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Can We Talk?</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #fdf2f8 0%, #eef2ff 100%);
+      color: #1f2937;
+      overflow-x: hidden;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .photo-frame {
+      width: 170px;
+      height: 170px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, #f472b6, #818cf8);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      background: #f3f4f6;
+      display: block;
+    }
+
+    .panda-box {
+      display: none;
+      margin: 0 auto 16px;
+      width: 132px;
+    }
+
+    .panda-box.show {
+      display: block;
+      animation: popIn 0.25s ease;
+    }
+
+    .panda-caption {
+      font-size: 0.85rem;
+      color: #be123c;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: #6b7280;
+      margin-bottom: 22px;
+    }
+
+    .buttons-area {
+      position: relative;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, padding 0.2s ease, font-size 0.2s ease;
+    }
+
+    #yesBtn {
+      background: #e11d48;
+      color: #ffffff;
+      padding: 12px 28px;
+      font-size: 1rem;
+      z-index: 2;
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.25);
+    }
+
+    #yesBtn:hover {
+      background: #be123c;
+    }
+
+    #noBtn {
+      background: #f3f4f6;
+      color: #374151;
+      padding: 12px 24px;
+      font-size: 1rem;
+      z-index: 1;
+    }
+
+    .message-box {
+      display: none;
+      margin-top: 8px;
+      text-align: left;
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-radius: 18px;
+      padding: 20px;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .message-box.show {
+      display: block;
+    }
+
+    .message-box h2 {
+      font-size: 1.25rem;
+      color: #be123c;
+      margin-bottom: 10px;
+    }
+
+    .message-box p {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: #374151;
+      margin-bottom: 12px;
+    }
+
+    .message-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div id="askSection">
+      <div class="photo-frame">
+        <img src="image.jpg" alt="Her photo" />
+      </div>
+
+      <div class="panda-box" id="pandaBox" aria-live="polite">
+        <svg viewBox="0 0 140 120" width="120" height="105" role="img" aria-label="Crying cute panda">
+          <!-- Ears -->
+          <circle cx="34" cy="30" r="18" fill="#1f2937" />
+          <circle cx="106" cy="30" r="18" fill="#1f2937" />
+          <!-- Head -->
+          <ellipse cx="70" cy="66" rx="46" ry="40" fill="#ffffff" stroke="#1f2937" stroke-width="3" />
+          <!-- Eye patches -->
+          <ellipse cx="50" cy="62" rx="13" ry="15" transform="rotate(-14 50 62)" fill="#1f2937" />
+          <ellipse cx="90" cy="62" rx="13" ry="15" transform="rotate(14 90 62)" fill="#1f2937" />
+          <!-- Sad eyes -->
+          <circle cx="51" cy="61" r="4" fill="#ffffff" />
+          <circle cx="89" cy="61" r="4" fill="#ffffff" />
+          <!-- Crying tears -->
+          <path d="M46 72 C42 82, 42 92, 47 96 C52 92, 52 82, 46 72 Z" fill="#38bdf8" />
+          <path d="M94 72 C88 82, 88 92, 93 96 C98 92, 98 82, 94 72 Z" fill="#38bdf8" />
+          <!-- Nose & sad mouth -->
+          <ellipse cx="70" cy="73" rx="6" ry="4" fill="#1f2937" />
+          <path d="M61 84 Q70 77 79 84" fill="none" stroke="#1f2937" stroke-width="3" stroke-linecap="round" />
+          <!-- Blush -->
+          <ellipse cx="38" cy="75" rx="6" ry="3.5" fill="#fda4af" opacity="0.7" />
+          <ellipse cx="102" cy="75" rx="6" ry="3.5" fill="#fda4af" opacity="0.7" />
+        </svg>
+        <div class="panda-caption" id="pandaText">Please don't say no...</div>
+      </div>
+
+      <h1>Can we talk?</h1>
+      <p class="subtitle">I really want to talk to you properly.</p>
+
+      <div class="buttons-area" id="buttonsArea">
+        <button id="yesBtn" type="button">Yes</button>
+        <button id="noBtn" type="button">No</button>
+      </div>
+    </div>
+
+    <section class="message-box" id="messageBox" aria-live="polite">
+      <h2>I’m really, really sorry</h2>
+      <p>
+        I know I hurt you and I feel terrible about it. You matter so much to me, and seeing you upset breaks my heart.
+      </p>
+      <p>
+        Thank you for giving me a chance to talk. Whenever you're ready, I’m here to listen, own my mistake, and make things right between us.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const askSection = document.getElementById("askSection");
+    const messageBox = document.getElementById("messageBox");
+    const pandaBox = document.getElementById("pandaBox");
+    const pandaText = document.getElementById("pandaText");
+
+    const sadLines = [
+      "Please don't say no...",
+      "Panda is crying now!",
+      "Just one chance to talk?",
+      "I really miss talking to you..."
+    ];
+
+    let noCount = 0;
+    let yesFontSize = 1; // in rem
+    let yesPadY = 12;    // in px
+    let yesPadX = 28;    // in px
+
+    function handleNoAction() {
+      noCount += 1;
+
+      // Show crying panda and update caption
+      pandaBox.classList.add("show");
+      pandaText.textContent = sadLines[(noCount - 1) % sadLines.length];
+
+      // Grow the Yes button each time No is triggered
+      yesFontSize = Math.min(yesFontSize + 0.24, 2.3);
+      yesPadY = Math.min(yesPadY + 4, 24);
+      yesPadX = Math.min(yesPadX + 8, 54);
+
+      yesBtn.style.fontSize = `${yesFontSize}rem`;
+      yesBtn.style.padding = `${yesPadY}px ${yesPadX}px`;
+
+      // Move No button to another spot on screen
+      noBtn.style.position = "fixed";
+      const btnWidth = noBtn.offsetWidth || 80;
+      const btnHeight = noBtn.offsetHeight || 44;
+      const margin = 16;
+
+      const maxX = Math.max(margin, window.innerWidth - btnWidth - margin);
+      const maxY = Math.max(margin, window.innerHeight - btnHeight - margin);
+
+      const randomX = Math.floor(Math.random() * (maxX - margin + 1)) + margin;
+      const randomY = Math.floor(Math.random() * (maxY - margin + 1)) + margin;
+
+      noBtn.style.left = `${randomX}px`;
+      noBtn.style.top = `${randomY}px`;
+    }
+
+    noBtn.addEventListener("pointerenter", handleNoAction);
+    noBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      handleNoAction();
+    });
+
+    yesBtn.addEventListener("click", () => {
+      noBtn.classList.add("hidden");
+      askSection.classList.add("hidden");
+      messageBox.classList.add("show");
+    });
+  </script>
+</body>
+</html>
